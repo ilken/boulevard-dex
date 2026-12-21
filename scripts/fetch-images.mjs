@@ -11,7 +11,7 @@ import { mkdir, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]
 const API = 'https://hotwheels.fandom.com/api.php'
 const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
@@ -32,8 +32,26 @@ const MIN_BYTES = 5 * 1024
 const WIDTH = 640
 
 /** Offset of each year's series numbering within the continuous dex. */
-const YEAR_OFFSETS = { 2020: 0, 2021: 20, 2022: 40, 2023: 65, 2024: 90, 2025: 115, 2026: 140 }
-const YEAR_COUNTS = { 2020: 20, 2021: 20, 2022: 25, 2023: 25, 2024: 25, 2025: 25, 2026: 25 }
+const YEAR_OFFSETS = {
+  2020: 0,
+  2021: 20,
+  2022: 40,
+  2023: 65,
+  2024: 90,
+  2025: 115,
+  2026: 140,
+  2027: 165,
+}
+const YEAR_COUNTS = {
+  2020: 20,
+  2021: 20,
+  2022: 25,
+  2023: 25,
+  2024: 25,
+  2025: 25,
+  2026: 25,
+  2027: 10,
+}
 
 async function fetchPageHtml(year) {
   const url = `${API}?action=parse&page=${encodeURIComponent(`${year} Hot Wheels Boulevard`)}&format=json&prop=text`
