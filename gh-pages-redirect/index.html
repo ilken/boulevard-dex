@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="origin" />
+    <title>This site has moved</title>
+    <link rel="canonical" href="https://ilken.pages.dev/boulevard-dex/" />
+    <noscript
+      ><meta http-equiv="refresh" content="0; url=https://ilken.pages.dev/boulevard-dex/"
+    /></noscript>
+    <script>
+      const HOME = 'https://ilken.pages.dev'
+      // Browsers keep saved data per address, so take it along. Never the PR Pocket token.
+      const KEYS =
+        /^(boulevard-dex\/|minechester\/|colour-rush\/|wc26-sweepstake-|pr-pocket:(?!pat$))/
+      const to = location.pathname + location.search + location.hash
+      let next = HOME + to
+      try {
+        const saved = Object.fromEntries(
+          Object.entries(localStorage).filter(([key]) => KEYS.test(key)),
+        )
+        if (Object.keys(saved).length > 0)
+          next = HOME + '/moved#' + encodeURIComponent(JSON.stringify({ to, saved }))
+      } catch {}
+      location.replace(next)
+    </script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem">
+    <p>
+      This site has moved to
+      <a href="https://ilken.pages.dev/boulevard-dex/">ilken.pages.dev/boulevard-dex/</a>.
+    </p>
+  </body>
+</html>

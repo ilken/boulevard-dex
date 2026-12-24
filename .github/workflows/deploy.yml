@@ -1,8 +1,10 @@
-name: Deploy to GitHub Pages
+# The site itself is on Cloudflare (deploy-cloudflare.yml). This only sends old links there.
+name: Redirect GitHub Pages to Cloudflare
 
 on:
   push:
     branches: [main]
+    paths: [gh-pages-redirect/**, .github/workflows/deploy.yml]
   workflow_dispatch:
 
 permissions:
@@ -23,24 +25,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: yarn
-
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-
-      - name: Build
-        run: yarn build
+      # GitHub serves 404.html for every other old path.
+      - run: cp gh-pages-redirect/index.html gh-pages-redirect/404.html
 
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: gh-pages-redirect
 
       - id: deployment
         uses: actions/deploy-pages@v4

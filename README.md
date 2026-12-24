@@ -4,7 +4,7 @@ A Pokédex-style collection tracker for the **Hot Wheels Boulevard** reboot — 
 premium line with continuous numbering across years (#001 in 2020 to #175 and counting). Metal on
 metal. Real Riders. Walmart shelves only.
 
-**Live:** https://ilken.github.io/boulevard-dex/
+**Live:** https://ilken.pages.dev/boulevard-dex/
 
 ## Features
 
